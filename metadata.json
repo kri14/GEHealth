@@ -1,0 +1,6 @@
+{
+  "name": "PARTS+ | GE HealthCare",
+  "description": "Simulation-backed service-parts planning, inventory optimisation, and network decision intelligence for CT imaging equipment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1913 @@
+# MASTER PRODUCT BUILD SPECIFICATION
+# PARTS+ | GE HealthCare
+## AI-enabled service-parts planning, inventory optimisation and network decision intelligence
+
+You are joining this project with ZERO prior context.
+
+You have no access to previous conversations, personal memories, decisions, research discussions or undocumented assumptions. Do not assume that you know what PARTS+ is, why it was selected, what GE HealthCare currently does, or what the project team has already established.
+
+This document is your starting point and the primary product specification.
+
+Your task is to understand the business problem, examine the supplied research, validate the proposed solution, design the system, and build a fully functional, simulation-backed software product.
+
+This is not a request to create a dashboard mock-up, a Figma-style prototype, a collection of static pages or an AI-themed demonstration.
+
+The objective is to build a credible enterprise software product that could be demonstrated to GE HealthCare leadership, evaluated by supply-chain and service operations experts, and developed further into a commercial product.
+
+The standard is high across four dimensions:
+
+1. Business logic: the product must solve a real and clearly defined problem.
+2. Technical depth: the ML, optimisation and simulation engines must perform genuine calculations.
+3. Product quality: all major workflows must work from end to end.
+4. Visual quality: the application must look like a premium healthcare technology product, not a generic AI-generated dashboard.
+
+Do not sacrifice one dimension to improve another.
+
+---
+
+# PART 1. UNDERSTAND THE BUSINESS CONTEXT
+
+## 1.1 Company and industry
+
+The company is GE HealthCare, a global medical technology company operating across imaging, advanced visualisation, patient care solutions and pharmaceutical diagnostics.
+
+Its business depends on complex supply chains and a large installed base of medical equipment.
+
+The service business has an important operational requirement: when equipment requires maintenance or repair, the correct part must be available so that a qualified engineer can restore the equipment as efficiently as possible.
+
+A spare-parts problem is not simply a warehouse problem.
+
+It can affect:
+
+- Medical equipment availability.
+- Hospital operations.
+- Patient access to diagnostic services.
+- Engineer productivity.
+- First-visit fix rates.
+- Emergency shipments.
+- Service costs.
+- Inventory levels.
+- Customer experience.
+- Contractual service commitments.
+
+Medical equipment can remain in service for many years. Parts demand therefore changes as the installed base ages, components degrade, equipment usage changes and individual parts become obsolete.
+
+Some parts have predictable demand. Others have intermittent demand, with long periods of no usage followed by sudden requirements.
+
+The challenge is to position the right part at the right location without holding unnecessary inventory across the network.
+
+## 1.2 Existing GE HealthCare capabilities
+
+The solution must recognise and build upon existing capabilities. It must not claim to replace them.
+
+The research identifies the following:
+
+| Existing capability | Relevant role |
+|---|---|
+| OnWatch Predict | Predictive analytics and monitoring of equipment degradation and component risks |
+| Service Shop | Parts availability, ordering and service-parts visibility |
+| GoldSeal | Refurbished and remanufactured parts |
+| MyGEHealthCare | Customer service requests, parts ordering and tracking |
+| Existing service and ERP systems | Operational records, inventory, procurement, fulfilment and execution |
+
+The research indicates that OnWatch Predict already helps identify components at risk and supports the ordering of predicted parts.
+
+This distinction is fundamental.
+
+PARTS+ must NOT be presented as another product that predicts equipment failures.
+
+It must build upon available signals and support a different decision.
+
+OnWatch helps answer:
+
+"Which component or part may this particular scanner need?"
+
+PARTS+ aims to answer:
+
+"Given all expected service requirements, how much of each part should be positioned at each depot, and should we transfer, repair, refurbish or procure it?"
+
+The proposed differentiation is therefore a network-level decision layer.
+
+Important qualification: the project team found no sufficient public evidence to establish whether GE already performs all or part of this network-level optimisation internally. This is a hypothesis requiring internal validation, not a confirmed deficiency in GE's systems.
+
+Do not describe PARTS+ as filling a proven internal capability gap without qualification.
+
+## 1.3 The selected business problem
+
+The selected problem is:
+
+Critical imaging spare parts may not be available at the location where an engineer needs them when equipment requires repair, while other parts remain underutilised elsewhere in the network.
+
+Potential consequences include:
+
+- Parts-related service delays.
+- Repeat engineer visits.
+- Emergency shipments.
+- Excess inventory at certain locations.
+- Shortages at other locations.
+- Higher inventory holding costs.
+- Obsolete and slow-moving inventory.
+
+This is the business problem the product must address.
+
+Do not expand the project into a general-purpose supply-chain platform.
+
+---
+
+# PART 2. WHY PARTS+ WAS SELECTED
+
+## 2.1 Problem-selection evidence
+
+The team evaluated ten supply-chain problems using a 16-criterion scoring framework.
+
+The criteria were grouped into five categories:
+
+| Category | Weight |
+|---|---:|
+| Strategic and patient impact | 25% |
+| Risk and urgency | 20% |
+| Feasibility and existing capability leverage | 25% |
+| Financial attractiveness | 20% |
+| Scalability and differentiation | 10% |
+
+The framework deliberately gives significant weight to feasibility and data availability, not only the severity of the problem.
+
+Service-parts availability ranked first in all six weighting schemes tested.
+
+Its base score was approximately 3.93/5.
+
+It remained first when the team reduced four favourable scores by one point, achieving approximately 3.70/5.
+
+PDx production and delivery synchronisation was a close second under impact-heavy weighting.
+
+Supplier concentration had high risk importance but weaker data availability and a less direct financial case.
+
+This analysis supports choosing service-parts planning as the initial product focus.
+
+It does not mean other problems are unimportant.
+
+## 2.2 Scope decision
+
+The product should focus initially on critical imaging service parts.
+
+The initial implementation should be narrow enough to validate.
+
+Recommended initial scope:
+
+- CT-led pilot.
+- A defined set of critical parts.
+- A limited set of depots.
+- Equipment-to-component-to-part relationships.
+- Demand forecasting.
+- Inventory positioning.
+- Transfer, repair and procurement decisions.
+- Scenario simulation.
+- Human approval.
+
+Do not attempt to implement every GE HealthCare supply-chain opportunity in the first release.
+
+PDx orchestration, supplier risk intelligence, production planning, tariff optimisation and other opportunities can be documented as future extensions, not randomly added to the initial product.
+
+---
+
+# PART 3. PRODUCT DEFINITION
+
+## 3.1 Product identity
+
+Product name: PARTS+
+
+Full description:
+
+An intelligent, simulation-backed service-parts planning and network optimisation product for healthcare equipment.
+
+Positioning:
+
+PARTS+ connects equipment-level service signals with network-level inventory and supply decisions.
+
+Its purpose is to help service supply-chain planners decide:
+
+- Which parts are likely to be required.
+- Which parts are operationally critical.
+- Where stock should be positioned.
+- Whether existing stock should be transferred.
+- Whether a part should be repaired or refurbished.
+- Whether additional stock should be procured.
+- What service and financial impact each decision could have.
+- Whether the recommended action should be approved.
+
+## 3.2 The operating model
+
+The product follows five connected stages.
+
+**1. Predict**
+
+Estimate future parts demand by part, depot and time period.
+
+Use equipment signals where available, together with service history, installed-base information and consumption patterns.
+
+**2. Prioritise**
+
+Identify parts with high service criticality, supply risk, long replenishment times or limited availability.
+
+**3. Position**
+
+Calculate suitable inventory positions across the depot network.
+
+Determine whether stock should be retained, transferred, repaired, refurbished or procured.
+
+**4. Execute**
+
+Present recommended actions through an approval workflow.
+
+The prototype must not automatically place real orders or modify external GE systems.
+
+**5. Learn**
+
+Capture actual demand, fulfilment outcomes, service events and recommendation decisions.
+
+Use these outcomes to evaluate forecast performance and improve future decisions.
+
+## 3.3 Product boundaries
+
+PARTS+ is a decision-support and planning layer.
+
+It is not:
+
+- A replacement for OnWatch Predict.
+- A replacement for ERP or warehouse management systems.
+- A replacement for GE's service ordering platforms.
+- An autonomous procurement agent.
+- A clinical decision-support system.
+- A tool that can guarantee equipment uptime.
+- A system with verified access to GE's private data.
+- A product that can claim actual GE performance improvements without validation.
+
+All consequential operational actions require human approval.
+
+---
+
+# PART 4. REQUIRED RESEARCH AND SOURCE CONTROL
+
+Before coding, inspect all supplied files.
+
+Expected project materials may include:
+
+1. Original GE HealthCare case brief.
+2. Q1 research and risk assessment.
+3. Q2 AI implementation and benchmarking research.
+4. Q3 top-ten problem and solution analysis.
+5. Q3 problem-selection and PARTS+ recommendation.
+6. Financial model spreadsheet.
+7. Existing prototypes, code, diagrams or supporting research.
+
+The documents are not interchangeable. They have different purposes.
+
+- Q1 establishes industry risks and their relevance to GE HealthCare.
+- Q2 evaluates how companies use AI and advanced analytics to improve supply-chain outcomes.
+- Q3 identifies the opportunities GE should prioritise.
+- The PARTS+ recommendation selects the initial problem and proposes a solution.
+- The financial model supports the illustrative business case.
+
+## 4.1 Evidence classification
+
+Maintain the following classifications throughout the product and supporting documentation:
+
+- [F] Confirmed primary-source fact.
+- [E] External or secondary evidence.
+- [C] Team calculation.
+- [A] Assumption.
+- [I] Inference.
+- [H] Hypothesis requiring internal validation.
+
+Never convert a hypothesis into a fact.
+
+Never present a team calculation as a reported GE HealthCare result.
+
+Never invent internal GE data, system integrations, inventory values, forecasts or operational outcomes.
+
+## 4.2 Required research output
+
+Before implementation, create a concise research and requirements document containing:
+
+- The problem statement.
+- Existing GE capabilities.
+- The proposed product boundary.
+- The selected use case.
+- Evidence supporting the use case.
+- Data requirements.
+- Unverified assumptions.
+- Proposed KPIs.
+- Technical feasibility.
+- Risks and limitations.
+- Questions requiring internal GE validation.
+
+If a necessary source is missing, identify it explicitly.
+
+Do not silently fill gaps with invented information.
+
+---
+
+# PART 5. PRODUCT ARCHITECTURE
+
+Build a modular application with a clear separation between the user interface, business logic, data, ML, optimisation and simulation.
+
+Recommended architecture:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- A consistent component system.
+- Responsive layouts.
+
+Backend:
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- REST APIs.
+
+Data:
+- SQLite for local demonstration.
+- PostgreSQL-compatible architecture for future deployment.
+- Pandas and NumPy for data processing.
+
+Machine learning:
+- Scikit-learn.
+- LightGBM or XGBoost where appropriate.
+- StatsForecast or equivalent statistical forecasting tools.
+- Explicit baseline models.
+
+Optimisation:
+- OR-Tools or Pyomo.
+- A suitable mathematical solver.
+- Explicit feasibility and constraint validation.
+
+Simulation:
+- SimPy.
+- Monte Carlo scenario analysis.
+
+Testing:
+- Pytest.
+- Frontend component and integration tests.
+- API contract tests.
+- End-to-end workflow tests.
+
+The architecture must run locally without requiring Docker.
+
+Use environment variables for configuration.
+
+Do not hardcode secrets or credentials.
+
+## 5.1 Core backend modules
+
+Separate the code into logical modules:
+
+- Data ingestion and validation.
+- Equipment and component registry.
+- Parts master and compatibility.
+- Installed-base management.
+- Inventory and depot management.
+- Demand forecasting.
+- Risk scoring.
+- Inventory optimisation.
+- Transfer and procurement planning.
+- Repair and refurbishment planning.
+- Discrete-event simulation.
+- Financial calculations.
+- Recommendation management.
+- Approval workflow.
+- Audit and model monitoring.
+
+Avoid a single oversized Python file.
+
+Use clear interfaces and reusable services.
+
+## 5.2 Canonical data model
+
+Create a documented data model with relationships for:
+
+**Equipment**
+- Equipment ID.
+- Equipment family.
+- Modality.
+- Model.
+- Hospital or customer site.
+- Installation date.
+- Service status.
+- Location.
+- Relevant usage information.
+
+**Components**
+- Component ID.
+- Equipment compatibility.
+- Failure or degradation events.
+- Installation date.
+- Usage history.
+- Maintenance history.
+
+**Parts**
+- Part ID.
+- Description.
+- Part family.
+- Compatibility rules.
+- Criticality.
+- Unit cost.
+- Shelf-life constraints where relevant.
+- Repairability.
+- Refurbishment eligibility.
+- Obsolescence status.
+
+**Depots**
+- Depot ID.
+- Geographic location.
+- Capacity.
+- Service territory.
+- Operating constraints.
+
+**Inventory**
+- Part ID.
+- Depot ID.
+- On-hand quantity.
+- Reserved quantity.
+- Available quantity.
+- Reorder point.
+- Safety stock.
+- Inventory age.
+- Condition.
+- Lot or batch where applicable.
+
+**Suppliers**
+- Supplier ID.
+- Part relationships.
+- Lead times.
+- Minimum order quantities.
+- Capacity.
+- Reliability.
+- Contract constraints.
+
+**Logistics**
+- Origin depot.
+- Destination depot.
+- Transit time.
+- Transfer cost.
+- Shipping restrictions.
+
+**Repair and refurbishment**
+- Part ID.
+- Repair eligibility.
+- Repair lead time.
+- Repair cost.
+- Refurbishment yield.
+- Inspection and release status.
+
+**Service events**
+- Equipment ID.
+- Part ID.
+- Event date.
+- Failure or maintenance type.
+- Quantity consumed.
+- Service completion date.
+- Repeat visit information.
+
+**Forecasts**
+- Forecast ID.
+- Part.
+- Depot.
+- Forecast horizon.
+- Predicted demand.
+- Prediction intervals.
+- Model version.
+- Creation timestamp.
+
+**Recommendations**
+- Recommendation ID.
+- Part.
+- Depot.
+- Recommended action.
+- Quantity.
+- Rationale.
+- Expected cost.
+- Expected service impact.
+- Confidence or uncertainty.
+- Approval status.
+
+**Simulations**
+- Scenario ID.
+- Assumptions.
+- Random seed.
+- Scenario configuration.
+- Outputs.
+- Comparison baseline.
+
+**Audit records**
+- User action.
+- Previous value.
+- New value.
+- Timestamp.
+- Decision rationale.
+- Approval identity.
+
+All relationships must be enforced.
+
+Do not use disconnected arrays of arbitrary sample values to populate different screens.
+
+---
+
+# PART 6. DATA ENGINEERING AND DEMONSTRATION DATA
+
+The product must run even when GE's private operational data is unavailable.
+
+Create a realistic, clearly labelled synthetic demonstration dataset.
+
+Do not claim that synthetic data represents actual GE HealthCare operations.
+
+## 6.1 Synthetic data design
+
+Create a coherent sample network containing:
+
+- A defined set of hospitals and equipment.
+- Multiple CT equipment models.
+- Equipment-component relationships.
+- A manageable number of critical parts.
+- Multiple distribution depots.
+- Suppliers.
+- Lead times.
+- Historical consumption.
+- Service events.
+- Inventory positions.
+- Transfer routes.
+- Repair and refurbishment options.
+- Procurement costs.
+
+Choose the scale based on application performance and the ability to demonstrate meaningful decisions.
+
+Do not create thousands of meaningless records just to make the dashboard look populated.
+
+Synthetic data must have internally consistent relationships.
+
+For example:
+
+- Every equipment model must map to compatible components.
+- Every component must map to valid parts.
+- Inventory must reference valid depots and parts.
+- Service events must reference valid equipment and parts.
+- Supplier lead times must be positive and meaningful.
+- Transfer routes must connect valid depots.
+- Demand history must reflect plausible usage patterns.
+
+Include multiple demand patterns:
+
+1. Regular demand.
+2. Intermittent demand.
+3. Seasonal demand.
+4. Sporadic high demand.
+5. Low-volume critical demand.
+6. Obsolescence-related demand.
+
+Include a few deliberately difficult scenarios:
+
+- A critical part with low stock.
+- A supplier delay.
+- A depot with excess inventory.
+- A sudden increase in demand.
+- A repairable part with an extended turnaround time.
+- A part with a compatibility restriction.
+
+These scenarios should allow the product to demonstrate why different decisions are necessary.
+
+## 6.2 Data provenance
+
+Every dataset must identify whether it is:
+
+- Synthetic.
+- Publicly sourced.
+- User-supplied.
+- Derived through calculation.
+
+Store relevant source and assumption metadata.
+
+Display a clear demonstration-data indicator in the application.
+
+Never label synthetic figures as GE actuals.
+
+## 6.3 Data editing
+
+Build functional data-management interfaces.
+
+Users must be able to change important values such as:
+
+- On-hand stock.
+- Reserved stock.
+- Lead times.
+- Supplier reliability.
+- Demand history.
+- Part criticality.
+- Repair turnaround.
+- Transfer costs.
+- Budget limits.
+
+Changes must persist.
+
+Changes must flow through to forecasts, optimisation, simulations and financial calculations wherever relevant.
+
+---
+
+# PART 7. MACHINE LEARNING ENGINE
+
+Machine learning must be real, measurable and reproducible.
+
+Do not call simple arithmetic or randomly generated numbers AI.
+
+Do not create fake prediction confidence scores.
+
+Do not train a model on invented labels and then claim it can predict real equipment failures.
+
+The initial product should prioritise parts-demand forecasting. Equipment-failure prediction is an optional extension only when sufficient labelled telemetry exists.
+
+## 7.1 Forecasting objective
+
+Predict demand by:
+
+- Part.
+- Depot.
+- Week or other explicitly selected planning period.
+
+The forecast should support stock positioning and procurement decisions.
+
+Use a configurable forecast horizon.
+
+Support prediction intervals rather than relying only on point estimates.
+
+## 7.2 Forecasting models
+
+Implement and compare suitable methods.
+
+At minimum:
+
+- Naive forecast.
+- Seasonal naive forecast where applicable.
+- Moving average.
+- Exponential smoothing where appropriate.
+- Croston's method.
+- SBA.
+- TSB.
+
+For suitable datasets, evaluate global machine-learning approaches using lag features, calendar features, historical demand and relevant operational variables.
+
+Use LightGBM or another appropriate model only when the data volume and characteristics justify it.
+
+Do not force an advanced ML model onto sparse or insufficient data.
+
+The system should select an appropriate method based on the demand pattern and available evidence.
+
+## 7.3 Feature engineering
+
+Document the features used by each model.
+
+Potential features include:
+
+- Historical consumption.
+- Demand lags.
+- Rolling averages.
+- Demand frequency.
+- Days since last demand.
+- Installed-base size.
+- Equipment age.
+- Equipment usage, where available.
+- Service-event frequency.
+- Seasonality.
+- Depot characteristics.
+- Lead-time information.
+- Relevant component signals, where supported.
+
+Do not use future information to predict past demand.
+
+Prevent data leakage.
+
+## 7.4 Model validation
+
+Use time-aware rolling-origin backtesting.
+
+Never randomly split a time series into training and test samples.
+
+Report appropriate metrics:
+
+- MAE.
+- RMSE.
+- WAPE.
+- MASE.
+- Forecast bias.
+- Pinball loss for quantile forecasts.
+
+Do not use MAPE as the primary metric when zero or near-zero demand is common.
+
+Show performance by part and demand category.
+
+Compare the selected model against a simple baseline.
+
+A complex model must demonstrate value before it is selected.
+
+## 7.5 Equipment-risk modelling
+
+A separate equipment-risk module may be implemented if the data supports it.
+
+However:
+
+- Do not invent remaining useful life.
+- Do not infer failure probabilities from arbitrary health percentages.
+- Do not claim a clinically validated prediction.
+- Do not create synthetic labels and represent them as observed failures.
+
+If sufficient labelled data is unavailable, use transparent rule-based risk indicators or clearly labelled simulated events.
+
+## 7.6 Model governance
+
+Track:
+
+- Model name.
+- Model version.
+- Training date.
+- Training data range.
+- Features.
+- Validation metrics.
+- Model-selection rationale.
+- Prediction timestamp.
+- Forecast error.
+- Drift indicators.
+
+The system must support a fallback model if the selected model performs poorly or fails.
+
+---
+
+# PART 8. OPTIMISATION ENGINE
+
+The optimisation engine is central to PARTS+.
+
+It must calculate actual recommendations.
+
+It must not merely display predetermined actions.
+
+## 8.1 Decisions to optimise
+
+For each relevant part and depot, determine:
+
+- How much stock should be held.
+- Whether stock should be transferred.
+- Whether stock should be procured.
+- Whether repair or refurbishment is preferable.
+- How much safety stock is justified.
+- How the network should respond to constrained supply.
+
+## 8.2 Decision variables
+
+Define mathematical decision variables for:
+
+- Inventory quantity by part and depot.
+- Stock transfers between depots.
+- Procurement quantities.
+- Repair and refurbishment quantities.
+- Unmet demand.
+- Emergency shipment quantities.
+- Relevant time-period decisions.
+
+Document the units and interpretation of every variable.
+
+## 8.3 Objective function
+
+Minimise the total expected relevant cost.
+
+Include, where data is available:
+
+- Inventory holding cost.
+- Procurement cost.
+- Transfer cost.
+- Emergency freight cost.
+- Repair cost.
+- Refurbishment cost.
+- Obsolescence cost.
+- Shortage penalty.
+- Parts-related service delay or downtime cost.
+
+The shortage and service-impact cost must be treated carefully.
+
+Do not invent a precise financial cost for hospital downtime without a defensible assumption.
+
+Keep customer or hospital benefits separate from GE financial benefits.
+
+## 8.4 Constraints
+
+Include relevant constraints:
+
+- Inventory balance.
+- Available stock.
+- Reserved stock.
+- Part compatibility.
+- Depot capacity.
+- Supplier capacity.
+- Supplier lead time.
+- Minimum order quantity.
+- Budget limits.
+- Transfer capacity.
+- Transit time.
+- Repair turnaround.
+- Refurbishment availability.
+- Shelf-life restrictions.
+- Obsolescence restrictions.
+- Demand fulfilment.
+- Non-negativity and integrality.
+
+Use only constraints relevant to the chosen scenario.
+
+Do not add complexity simply to make the model look sophisticated.
+
+## 8.5 Baseline comparison
+
+Compare the proposed optimisation policy with a credible baseline.
+
+Possible baseline:
+
+- Current simulated replenishment policy.
+- Reorder-point policy.
+- Safety-stock policy.
+- Existing stock allocation with no predictive pre-positioning.
+
+Do not deliberately weaken the baseline to make PARTS+ appear better.
+
+Use the same demand scenarios, constraints and cost assumptions for fair comparisons.
+
+## 8.6 Solver behaviour
+
+The engine must:
+
+- Validate input data.
+- Run the solver.
+- Return objective value.
+- Return recommended decisions.
+- Report feasibility status.
+- Explain infeasibility where possible.
+- Identify binding constraints where supported.
+- Handle solver failures.
+- Preserve the input scenario and solver configuration.
+
+A failed optimisation must never be silently replaced by a fabricated recommendation.
+
+---
+
+# PART 9. DISCRETE-EVENT SIMULATION
+
+Build a real simulation using SimPy.
+
+Its purpose is to estimate how the proposed policies perform under operational uncertainty.
+
+## 9.1 Required event logic
+
+Model a service-parts demand event.
+
+A typical process:
+
+1. Equipment experiences a simulated service event.
+2. A part requirement is generated.
+3. The system checks available stock at the relevant depot.
+4. If stock is unavailable, it checks eligible alternative depots.
+5. It evaluates transfer feasibility.
+6. If a transfer is not feasible, it evaluates procurement.
+7. Repair or refurbishment options are considered where eligible.
+8. Shipment and replenishment lead times are simulated.
+9. The part is made available.
+10. The service event is completed.
+11. Operational and financial outcomes are recorded.
+
+This process must reflect actual model constraints.
+
+Do not allow an incompatible part to fulfil demand.
+
+## 9.2 Uncertainty
+
+Model uncertainty in:
+
+- Demand.
+- Supplier lead times.
+- Transport times.
+- Repair turnaround.
+- Supply disruption.
+- Equipment service-event frequency.
+
+Use Monte Carlo simulation.
+
+Support reproducible random seeds.
+
+Compare policies under identical random scenarios.
+
+## 9.3 Required scenarios
+
+At minimum, support:
+
+1. Normal operations.
+2. Demand surge.
+3. Supplier delay.
+4. Depot stock imbalance.
+5. Repair turnaround disruption.
+6. Combined supply and demand disruption.
+
+Allow users to change scenario assumptions.
+
+## 9.4 Simulation outputs
+
+Calculate and display:
+
+- Parts fill rate.
+- Stock-out frequency.
+- Time to part availability.
+- Service delay attributable to parts.
+- Emergency shipment frequency.
+- Inventory value.
+- Holding cost.
+- Procurement cost.
+- Transfer cost.
+- Repair cost.
+- Total modelled cost.
+- Parts-related service performance.
+
+Clearly identify which outputs are directly simulated and which are calculated using assumptions.
+
+Include uncertainty ranges where appropriate.
+
+## 9.5 Honest results
+
+The system must show scenarios where PARTS+ performs poorly or produces little improvement.
+
+For example:
+
+- Demand is too random to forecast effectively.
+- Transfer lead times are too long.
+- No compatible stock exists elsewhere.
+- Supplier constraints dominate.
+- Repair is slower than procurement.
+- The cost of pre-positioning exceeds expected shortage savings.
+
+The product must demonstrate limitations, not hide them.
+
+---
+
+# PART 10. FINANCIAL ENGINE AND BUSINESS CASE
+
+The project has an illustrative business case.
+
+It is not a confirmed GE HealthCare financial forecast.
+
+The Q3 research identifies the following base-case estimates:
+
+| Item | Illustrative estimate |
+|---|---:|
+| Annual gross recurring benefit at full scale | ~$4.9M |
+| One-time working-capital release | ~$14M |
+| Investment | ~$11.5M |
+| Five-year NPV | ~$5.3M |
+| Scanner-hours potentially returned to hospitals | ~15,900–16,000 annually |
+
+These values are team calculations based on assumptions.
+
+The low case is negative.
+
+The research indicates that approximately 54–55% of recommendations must be acted upon to reach break-even in the illustrative model.
+
+These figures must never be hardcoded as verified GE performance.
+
+## 10.1 Financial model requirements
+
+Inspect the supplied financial spreadsheet.
+
+Reproduce the actual formulas and assumptions.
+
+Do not reverse-engineer a formula simply to make the dashboard match the headline values.
+
+Create a transparent financial model with:
+
+- Baseline costs.
+- Proposed operating costs.
+- Inventory holding costs.
+- Procurement costs.
+- Emergency freight.
+- Repair and refurbishment costs.
+- Avoided repeat visits.
+- Avoided expedite costs.
+- Inventory reduction.
+- Working-capital release.
+- Implementation investment.
+- Ongoing operating costs.
+- Adoption rate.
+- Discount rate.
+- Five-year cash flows.
+- NPV.
+- Payback period.
+- Sensitivity analysis.
+
+Separate recurring savings from one-time working-capital release.
+
+Do not double-count inventory reduction as both recurring savings and one-time cash release.
+
+Separate GE financial benefits from hospital benefits.
+
+The estimated scanner-hours returned to hospitals must not be automatically counted as GE revenue.
+
+## 10.2 Financial scenarios
+
+Provide:
+
+- Low case.
+- Base case.
+- High case.
+
+Allow the user to modify key assumptions.
+
+Include sensitivity analysis for:
+
+- Recommendation adoption.
+- Forecast improvement.
+- Inventory reduction.
+- Emergency shipment reduction.
+- Cost of capital.
+- Implementation cost.
+- Ongoing operating cost.
+
+Every displayed financial metric must be traceable to a formula and its inputs.
+
+If the financial spreadsheet is missing, request it or create a clearly labelled provisional model. Do not pretend to reproduce the original model.
+
+---
+
+# PART 11. COMPLETE APPLICATION MODULES
+
+Build a coherent product with the following modules.
+
+## 11.1 Network command centre
+
+Purpose: provide an overview of service-parts network health.
+
+Display meaningful information such as:
+
+- Critical parts at risk.
+- Depot stock imbalance.
+- Predicted demand.
+- Stock-out exposure.
+- Supplier and replenishment risks.
+- Open recommendations.
+- Pending approvals.
+- Operational trends.
+
+Include drill-downs.
+
+The user must be able to navigate from a network-level risk to the affected part, depot, equipment and underlying evidence.
+
+## 11.2 Equipment intelligence
+
+Purpose: connect equipment and component signals to parts requirements.
+
+Show:
+
+- Equipment profile.
+- Component relationships.
+- Service history.
+- Relevant simulated or supplied alerts.
+- Parts compatibility.
+- Expected demand contribution.
+- Data provenance.
+
+Clearly distinguish actual source data from simulated information.
+
+## 11.3 Inventory workbench
+
+Purpose: inspect and manage inventory across depots.
+
+Include:
+
+- Part and depot filters.
+- Available stock.
+- Reserved stock.
+- Replenishment parameters.
+- Demand history.
+- Forecast.
+- Lead times.
+- Stock risk.
+- Excess inventory.
+- Ageing and obsolescence indicators.
+
+Support functional editing, sorting, filtering and drill-down.
+
+## 11.4 Decision workbench
+
+This is one of the most important screens.
+
+Display recommendations generated by the actual optimisation engine.
+
+For each recommendation, show:
+
+- Part and depot.
+- Current position.
+- Identified issue.
+- Recommended action.
+- Quantity.
+- Alternatives considered.
+- Relevant constraints.
+- Expected cost.
+- Expected service impact.
+- Confidence or uncertainty.
+- Supporting evidence.
+- Approval status.
+
+Possible actions:
+
+- Retain.
+- Transfer.
+- Procure.
+- Repair.
+- Refurbish.
+- Reject recommendation.
+
+Allow users to review and approve or reject proposed actions.
+
+Do not claim that approval automatically executes an external transaction.
+
+## 11.5 Scenario laboratory
+
+Allow users to change assumptions and compare scenarios.
+
+Examples:
+
+- Increase supplier lead time.
+- Reduce depot inventory.
+- Increase demand.
+- Change transfer cost.
+- Increase repair turnaround.
+- Introduce a supply disruption.
+- Change budget.
+
+When a scenario changes, rerun the relevant calculations.
+
+Show:
+
+- Baseline.
+- Proposed policy.
+- Scenario assumptions.
+- Operational outcomes.
+- Financial outcomes.
+- Differences.
+- Constraints and limitations.
+
+Provide an explanation of why the outcome changed.
+
+## 11.6 Financial centre
+
+Show:
+
+- Recurring savings.
+- One-time working-capital release.
+- Investment.
+- Ongoing operating cost.
+- NPV.
+- Payback.
+- Sensitivity analysis.
+- GE benefit versus hospital benefit.
+
+Make assumptions visible and editable.
+
+## 11.7 Model monitoring
+
+Show:
+
+- Forecast accuracy.
+- Bias.
+- Performance by demand type.
+- Model version.
+- Data quality.
+- Drift indicators.
+- Model-selection history.
+- Forecast versus actual demand.
+
+Do not display arbitrary model-health scores.
+
+---
+
+# PART 12. VISUAL DESIGN AND BRAND DIRECTION
+
+Visual design is a core product requirement.
+
+The product must look like a premium enterprise healthcare technology application.
+
+It must not look like a generic AI dashboard.
+
+## 12.1 Brand identity
+
+Use GE HealthCare's current brand identity as the reference.
+
+The signature brand reference is Compassion Purple.
+
+Use the official GE HealthCare Brand Hub and available approved assets as the reference for:
+
+- Colour.
+- Typography.
+- Photography.
+- Iconography.
+- Brand usage.
+- Accessibility.
+
+Do not invent an official colour specification.
+
+If exact brand values or assets cannot be verified, use a clearly documented approximation and label it as a product adaptation.
+
+Do not use the old GE corporate blue as the dominant identity.
+
+Do not fabricate or alter the GE HealthCare logo.
+
+Use a clean PARTS+ product identity.
+
+The interface should feel inspired by GE HealthCare's visual language without implying that PARTS+ is an officially released GE product.
+
+## 12.2 Visual personality
+
+The desired design is:
+
+- Professional.
+- High contrast.
+- Bold.
+- Highly readable.
+- Calm but engaging.
+- Modern.
+- Precise.
+- Visually distinctive.
+- Suitable for an executive and operational audience.
+
+Think premium healthcare technology, industrial intelligence and enterprise control-room software.
+
+Avoid:
+
+- Purple-blue gradients.
+- Generic AI styling.
+- Excessive glassmorphism.
+- Neon effects.
+- Glowing borders.
+- Random decorative shapes.
+- Excessive rounded cards.
+- Identical KPI cards across every screen.
+- Tiny grey labels.
+- Unnecessary shadows.
+- Excessive badges and pills.
+- Random charts.
+- Placeholder progress bars.
+- Generic AI illustrations.
+
+Do not use a pre-built dashboard template and merely recolour it.
+
+## 12.3 Colour system
+
+Establish a documented colour-token system.
+
+Use:
+
+- Compassion Purple as the main brand reference.
+- White and warm off-white surfaces.
+- Deep charcoal for readable text.
+- Restrained supporting accents.
+- Red for critical operational states.
+- Amber for warnings.
+- Green for healthy or completed states.
+
+Ensure colour contrast is high.
+
+Do not communicate status through colour alone.
+
+Use CSS variables so the palette is consistent and maintainable.
+
+## 12.4 Typography
+
+Use a highly readable professional typeface.
+
+Prefer an approved GE HealthCare typeface if legitimately available. Otherwise, use a suitable alternative such as Inter.
+
+Establish a clear hierarchy for:
+
+- Page titles.
+- Section titles.
+- Subsections.
+- Body text.
+- Tables.
+- Metadata.
+- Numerical metrics.
+
+Use tabular numerals for operational and financial figures.
+
+Important values must be easy to scan.
+
+Avoid tiny text. Body text should generally be at least 14px on desktop.
+
+## 12.5 Screen-specific design
+
+Do not force every module into the same card layout.
+
+The command centre should feel like an operational control room.
+
+The inventory workbench should feel like a serious planning tool with clear tables, filters and operational details.
+
+Equipment intelligence should use technical diagrams to explain equipment, components and parts relationships.
+
+The decision workbench should place recommendations and their consequences at the centre.
+
+The scenario laboratory should make baseline-versus-proposed comparisons immediately understandable.
+
+The financial centre should look like an executive business-case tool.
+
+Model monitoring should look like a genuine model-operations interface.
+
+## 12.6 Icons and imagery
+
+Use a consistent professional icon library such as Lucide.
+
+Use purposeful icons for:
+
+- Equipment.
+- CT scanners.
+- Components.
+- Parts.
+- Warehouses.
+- Depots.
+- Suppliers.
+- Logistics.
+- Repairs.
+- Forecasting.
+- Optimisation.
+- Approvals.
+- Financial outcomes.
+
+Use relevant medical imaging equipment imagery where it adds value.
+
+Use authentic, reliable or approved images.
+
+Do not use unrelated hospital stock photography merely to decorate the page.
+
+Do not generate fake GE equipment images.
+
+Use technical illustrations and custom SVG diagrams where they explain a process better than photographs.
+
+Required visual elements include:
+
+- Equipment-to-component-to-part relationship diagrams.
+- Supply-network diagrams.
+- Depot and transfer flows.
+- Predict → Prioritise → Position → Execute → Learn process visualisation.
+- Forecast charts.
+- Inventory heatmaps.
+- Scenario comparisons.
+- Financial waterfall charts.
+- Sensitivity curves.
+
+All images and icons must be relevant and consistent.
+
+## 12.7 Chart standards
+
+Every chart must have a clear purpose.
+
+Use:
+
+- Time series for demand and forecasts.
+- Grouped bars for scenario comparisons.
+- Stacked bars for inventory composition.
+- Heatmaps for network risk.
+- Network graphs for depot relationships.
+- Waterfall charts for financial impact.
+- Sensitivity curves for financial assumptions.
+- Prediction intervals for uncertainty.
+
+Charts must use real application data or clearly labelled demonstration data.
+
+Provide readable titles, units, axes, legends and tooltips where useful.
+
+Do not create decorative charts to fill empty space.
+
+## 12.8 Interaction design
+
+The application must feel like working enterprise software.
+
+- Make primary actions obvious.
+- Use clear action labels.
+- Show consequences before approval.
+- Confirm consequential actions.
+- Make search, filtering, sorting and drill-down functional.
+- Provide useful loading, empty, error and success states.
+- Maintain context during navigation.
+- Make every visible control functional.
+
+A button that does nothing is a defect.
+
+## 12.9 Accessibility and responsive design
+
+Prioritise desktop because the primary users are planners and operations teams.
+
+Also support tablets and mobile devices.
+
+Follow WCAG 2.2 AA principles where applicable.
+
+Maintain keyboard accessibility, readable text, accessible labels, visible focus states and sufficient touch targets.
+
+Tables must remain usable on smaller screens.
+
+## 12.10 Visual review
+
+Do not declare the design complete because the React pages render.
+
+Render the application and inspect actual screens.
+
+Review:
+
+- Visual hierarchy.
+- Spacing.
+- Typography.
+- Contrast.
+- Alignment.
+- Table readability.
+- Chart clarity.
+- Responsive behaviour.
+- Empty and error states.
+
+Correct visual weaknesses before delivery.
+
+---
+
+# PART 13. USER WORKFLOWS
+
+The product must support complete workflows, not disconnected screens.
+
+## Workflow A: From equipment signal to inventory recommendation
+
+1. A relevant equipment or component signal is available.
+2. The system identifies compatible parts.
+3. Demand forecasting updates.
+4. The system calculates risk and priority.
+5. The optimiser evaluates inventory across depots.
+6. It considers transfers, procurement and repair.
+7. It generates a recommendation.
+8. A planner reviews the recommendation.
+9. The planner approves or rejects it.
+10. The decision is recorded.
+11. The scenario and financial impact can be evaluated.
+
+## Workflow B: Supplier disruption
+
+1. A supplier lead time changes.
+2. The system identifies affected parts.
+3. Forecast and replenishment calculations update where relevant.
+4. The optimiser reruns.
+5. Alternative depots and repair options are evaluated.
+6. Recommendations change based on the new constraint.
+7. The simulation estimates the operational impact.
+8. The financial centre reflects the resulting change.
+
+## Workflow C: Depot imbalance
+
+1. One depot has excess stock.
+2. Another depot has an expected requirement.
+3. Compatibility and availability are checked.
+4. Transfer lead time and cost are calculated.
+5. The optimiser compares transfer, procurement and other options.
+6. The recommendation is displayed with its rationale.
+7. The planner approves or rejects it.
+
+## Workflow D: Scenario comparison
+
+1. The user selects a baseline.
+2. The user changes one or more assumptions.
+3. Forecasting and optimisation rerun as required.
+4. The simulation runs under comparable scenarios.
+5. Operational and financial outcomes are compared.
+6. The user can inspect the assumptions and decision changes.
+
+All workflows must work using the same underlying data and services.
+
+---
+
+# PART 14. INTEGRATION, SECURITY AND GOVERNANCE
+
+The prototype must not claim access to GE's private systems.
+
+Create modular integration adapters for future connection to:
+
+- ERP.
+- Service management.
+- Inventory systems.
+- OnWatch-related signals.
+- Service ordering.
+- Supplier information.
+- Logistics systems.
+
+Use clearly labelled mock APIs or WireMock-compatible services for demonstration.
+
+Document:
+
+- Expected input fields.
+- Expected output fields.
+- Authentication assumptions.
+- Error handling.
+- Data ownership.
+- Update frequency.
+- Integration dependencies.
+
+Implement appropriate application controls:
+
+- Input validation.
+- Role-aware interfaces.
+- Audit trails.
+- Secure configuration.
+- API error handling.
+- Data provenance.
+- Approval records.
+- Model version tracking.
+
+Do not implement live order execution.
+
+Do not imply clinical validation.
+
+Do not claim regulatory approval.
+
+Document the additional security, privacy, integration and validation work required for a real commercial deployment.
+
+---
+
+# PART 15. CLAUDE CODE AND GOOGLE AI STUDIO COLLABORATION
+
+Two development environments will be used:
+
+1. Claude Code.
+2. Google AI Studio.
+
+Both are expected to contribute to the product.
+
+However, they must not create conflicting architectures or duplicate business logic.
+
+## 15.1 Shared source of truth
+
+Maintain one canonical product specification.
+
+The following must remain consistent:
+
+- Data model.
+- API contracts.
+- Design tokens.
+- Component conventions.
+- Business logic.
+- Naming conventions.
+- Product boundaries.
+- Acceptance criteria.
+
+Create a project specification folder containing:
+
+- `PRODUCT_SPEC.md`
+- `BUSINESS_CONTEXT.md`
+- `DATA_DICTIONARY.md`
+- `ARCHITECTURE.md`
+- `API_CONTRACTS.md`
+- `ML_SPECIFICATION.md`
+- `OPTIMISATION_SPECIFICATION.md`
+- `SIMULATION_SPECIFICATION.md`
+- `FINANCIAL_MODEL.md`
+- `DESIGN_SYSTEM.md`
+- `TEST_PLAN.md`
+- `DECISION_LOG.md`
+
+## 15.2 Claude Code
+
+Use Claude Code as the canonical repository owner and integration lead.
+
+It should:
+
+- Maintain the repository.
+- Own the backend.
+- Implement the database.
+- Implement forecasting and validation.
+- Implement optimisation.
+- Implement simulation.
+- Implement financial calculations.
+- Maintain API contracts.
+- Integrate frontend components.
+- Run tests.
+- Resolve integration problems.
+- Maintain documentation.
+
+## 15.3 Google AI Studio
+
+Use Google AI Studio as an additional implementation environment.
+
+It should contribute to:
+
+- Visual exploration.
+- Frontend screen development.
+- Component implementation.
+- Interaction design.
+- Visual refinement.
+- UX review.
+- Relevant frontend logic.
+
+Its output must follow the canonical data model and API contracts.
+
+Do not independently invent a different backend or business logic.
+
+If it generates code or components outside the canonical repository, export the actual source code and integrate it into the repository.
+
+Do not assume both tools automatically share files, sessions or local environments.
+
+Define a clear handoff for every contribution.
+
+## 15.4 Collaboration rules
+
+Both environments must receive this complete specification.
+
+Before building a feature, identify:
+
+- Which component is being built.
+- Its owner.
+- Its input data.
+- Its API dependencies.
+- Its output.
+- Its acceptance criteria.
+- How it will be integrated and tested.
+
+Do not accept two different implementations of the same calculation without a reason.
+
+The canonical repository and tests determine the final implementation.
+
+---
+
+# PART 16. BUILD SEQUENCE
+
+Do not attempt to build the entire application in one uncontrolled generation step.
+
+Follow this sequence.
+
+## Stage 0: Research and specification
+
+- Inspect every supplied source.
+- Extract the business context.
+- Verify the selected problem.
+- Identify assumptions.
+- Inspect the financial model.
+- Produce the product and engineering specifications.
+- Identify missing data.
+- Confirm the architecture.
+
+Do not begin full implementation until this stage is complete.
+
+## Stage 1: Foundation
+
+- Create the repository.
+- Set up the backend.
+- Set up the frontend.
+- Create the database.
+- Establish the canonical data model.
+- Generate synthetic demonstration data.
+- Implement validation.
+- Create the API contracts.
+- Build the design-token system.
+
+## Stage 2: Core intelligence
+
+- Implement forecasting.
+- Implement backtesting.
+- Implement model comparison.
+- Implement risk scoring.
+- Implement optimisation.
+- Implement feasibility handling.
+- Implement financial calculations.
+
+## Stage 3: Simulation
+
+- Build the discrete-event model.
+- Implement operational scenarios.
+- Add uncertainty.
+- Add Monte Carlo simulation.
+- Add baseline comparisons.
+- Validate simulation outputs.
+
+## Stage 4: Product interfaces
+
+- Build the command centre.
+- Build equipment intelligence.
+- Build inventory workbench.
+- Build decision workbench.
+- Build scenario laboratory.
+- Build financial centre.
+- Build model monitoring.
+
+Connect every screen to real backend services.
+
+## Stage 5: Integration and validation
+
+- Complete user workflows.
+- Test data persistence.
+- Test scenario changes.
+- Test calculations.
+- Test solver behaviour.
+- Test simulation repeatability.
+- Test failure cases.
+- Inspect the visual design.
+- Correct defects.
+
+## Stage 6: Demonstration readiness
+
+Prepare a complete scenario that demonstrates:
+
+1. Equipment or component signal.
+2. Parts-demand forecast.
+3. Inventory risk.
+4. Optimisation recommendation.
+5. Human approval.
+6. Scenario simulation.
+7. Financial impact.
+8. Audit trail.
+
+The demonstration must use the actual application.
+
+Do not substitute slides or screenshots for functional workflows.
+
+---
+
+# PART 17. TESTING AND ACCEPTANCE CRITERIA
+
+The product is not complete until it passes the following tests.
+
+## 17.1 Data tests
+
+- Invalid part references are rejected.
+- Invalid depot references are rejected.
+- Reserved stock is not treated as available.
+- Incompatible parts cannot fulfil demand.
+- Data changes persist.
+- Missing values are handled explicitly.
+
+## 17.2 Forecasting tests
+
+- Models are trained using historical data only.
+- Time-based validation is used.
+- Baselines are calculated.
+- Forecast metrics are reproducible.
+- Zero-demand periods are handled.
+- Model failures have a fallback.
+
+## 17.3 Optimisation tests
+
+- The solver respects inventory constraints.
+- It respects compatibility rules.
+- It respects supplier lead times.
+- It respects budget constraints.
+- It reports infeasibility.
+- It returns valid decisions.
+- It does not fabricate results after failure.
+
+## 17.4 Simulation tests
+
+- Identical inputs and random seeds produce reproducible outputs.
+- Different assumptions produce appropriate changes.
+- Stock-outs are represented correctly.
+- Lead times affect availability.
+- Incompatible parts cannot be used.
+- Baseline and proposed policies use comparable scenarios.
+
+## 17.5 Financial tests
+
+- All metrics are traceable to inputs.
+- One-time working-capital release is not counted as recurring savings.
+- Hospital benefits are separated from GE benefits.
+- Adoption changes the business case.
+- Sensitivity analysis recalculates correctly.
+
+## 17.6 End-to-end tests
+
+At minimum, test these scenarios:
+
+1. A critical part is predicted to be needed and the depot has sufficient stock.
+2. A critical part is predicted to be needed but the nearest depot is out of stock.
+3. Another depot has transferable inventory.
+4. Supplier lead time increases.
+5. A repairable part becomes available.
+6. Demand rises unexpectedly.
+7. A budget constraint makes the proposed solution infeasible.
+8. A planner rejects a recommendation.
+9. A planner approves a recommendation.
+10. A scenario is changed and its results recalculate.
+
+## 17.7 Final quality gate
+
+The product fails acceptance if:
+
+- A major screen contains hardcoded results.
+- A chart is disconnected from application data.
+- A visible action does nothing.
+- A scenario change does not affect relevant calculations.
+- An optimisation failure is hidden.
+- ML is presented without proper validation.
+- Synthetic data is represented as actual GE data.
+- Financial claims cannot be traced to formulas.
+- The application has disconnected modules.
+- The interface is difficult to read.
+- The visual design resembles a generic AI dashboard.
+
+---
+
+# PART 18. FINAL DELIVERABLES
+
+The final project should include:
+
+1. Fully working frontend.
+2. Working backend.
+3. Database and schema.
+4. Synthetic demonstration dataset.
+5. Data dictionary.
+6. Forecasting and model-validation code.
+7. Optimisation engine.
+8. Simulation engine.
+9. Financial calculation engine.
+10. API documentation.
+11. Design system.
+12. Test suite and test results.
+13. Setup instructions.
+14. Architecture documentation.
+15. Known limitations and assumptions.
+16. Demonstration scenario.
+17. Technical explanation of the algorithms.
+18. Commercial deployment considerations.
+
+The product must be runnable on a local Windows machine.
+
+Provide exact commands to install dependencies, configure the application, initialise the database, generate data, start the backend, start the frontend and run tests.
+
+Do not require Docker.
+
+Do not leave important modules as TODOs or placeholders.
+
+If a feature cannot be completed, state exactly what is missing and why. Do not pretend it works.
+
+---
+
+# PART 19. HOW YOU MUST WORK
+
+Follow these rules throughout the project.
+
+1. Think like a product manager, supply-chain consultant, data scientist, operations researcher and software architect.
+2. Challenge the proposed solution when evidence suggests a problem.
+3. Keep the product focused on the selected business problem.
+4. Prefer simple, defensible methods over unnecessary complexity.
+5. Do not add features merely to make the application look impressive.
+6. Do not use AI where statistical forecasting, optimisation or deterministic rules are more appropriate.
+7. Do not invent data or business outcomes.
+8. Do not hide assumptions.
+9. Do not sacrifice engineering quality for visual polish.
+10. Do not sacrifice visual polish for engineering functionality.
+11. Do not build disconnected pages.
+12. Do not declare completion without testing.
+13. Explain major technical decisions and their trade-offs.
+14. Maintain documentation as the implementation evolves.
+15. Report blockers instead of silently working around them.
+
+For every major feature, answer:
+
+- What business decision does it support?
+- What data does it require?
+- What calculation does it perform?
+- What does it return?
+- How is the output validated?
+- How does the user act on it?
+- What happens when the data or calculation is unavailable?
+
+## The most important product test
+
+A user must be able to change a meaningful operational input and see the consequences propagate through the product.
+
+For example:
+
+If a user changes a supplier lead time, the system must update relevant replenishment calculations, assess inventory risk, rerun affected optimisation decisions, recalculate the relevant simulation and update the financial implications.
+
+If the results do not change when they should, the product is not finished.
+
+## Your first task
+
+Do not start coding immediately.
+
+First:
+
+1. Read this entire specification.
+2. Inspect all supplied files.
+3. Build a structured understanding of the business problem and proposed solution.
+4. Identify conflicts between the research, financial model and product specification.
+5. Identify missing inputs and unresolved assumptions.
+6. Produce a requirements traceability matrix connecting each business requirement to its data, calculation, screen and test.
+7. Produce the proposed architecture and implementation plan.
+8. Identify which tasks belong in Claude Code and which can be developed in Google AI Studio.
+9. Present the unresolved issues that genuinely prevent implementation.
+
+Do not ask questions whose answers are already present in the supplied files.
+
+Do not invent missing answers.
+
+Once the specification and dependencies are understood, begin implementation in the defined stages.
+
+**Final objective:** Build PARTS+ as a credible, functional and visually exceptional healthcare service-parts decision product. Every major screen must support a real workflow. Every recommendation must have a traceable calculation. Every model must be evaluated. Every financial claim must be explainable. Every visual element must serve a purpose.
+
+The result should be something a serious healthcare technology company could evaluate, challenge and potentially develop further.
